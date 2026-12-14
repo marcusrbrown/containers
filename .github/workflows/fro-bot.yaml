@@ -197,7 +197,7 @@ jobs:
         run: pnpm install
 
       - name: Run Fro Bot
-        uses: fro-bot/agent@c34441857757b951ef0ca29209c62b10ce473261 # v0.165.0
+        uses: fro-bot/agent@a025c19a93040d538e3b9a4108459410e25a3676 # v0.166.0
         env:
           OPENCODE_PROMPT_ARTIFACT: 'true'
           PROMPT: >-
