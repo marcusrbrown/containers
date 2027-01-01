@@ -98,10 +98,11 @@ env:
        configs are consistent and applied. Fix any drift.
 
     ## OUTPUT — ONE REPORT ISSUE PER DAY
-    Today's report is the issue titled exactly
+    Today's report is the issue opened by `fro-bot` and titled exactly
     "Daily Fro Bot Report — YYYY-MM-DD (UTC)", with a literal em dash and
-    today's date from `date -u +%F`. Creating it, updating its body and closing
-    older reports are authorized in this run.
+    today's date from `date -u +%F`. Ignore the same title from any other
+    author: never edit, reopen, copy or link it. Creating it, updating its body
+    and closing older reports are authorized in this run.
 
     An older report is an issue in this repository, opened by `fro-bot`, whose
     whole title is either that format with an earlier date, or one of the
@@ -110,13 +111,21 @@ env:
     A title that only resembles these is not a report: never close it and never
     read it as one. A report issue in another repository belongs to that
     repository's run: never close, edit or carry it forward. Find them with
-    `gh issue list --author fro-bot --state all --limit 200 --json number,title,state,createdAt`
+    `gh issue list --author fro-bot --state all --limit 1000 --json number,title,state,createdAt`
     and compare the titles yourself.
+
+    If more than one issue qualifies as today's report, use the one with the
+    lowest number, move anything only the others hold into it, and treat the
+    others as older reports.
 
     1. Read the newest older report: the open one created last, or, when none
        is open, the closed one created last. Carry forward each item that is
-       still open, with the date it was first reported, and drop what is
-       resolved.
+       still open and drop what is resolved. Items are written with
+       "(first reported YYYY-MM-DD)" at the end. In a retired issue, read only
+       its newest dated update and, if it has one, its historical summary. If
+       today's report leaves out the section an open item belongs to (for
+       example the Sunday-only one), list the item under
+       "Items Needing Human Attention".
     2. If today's issue already exists from an earlier run today, keep what
        that run recorded as done (fixes, PRs, issues) and bring the rest up to
        date. Immediately before writing, look for today's issue again, in any
