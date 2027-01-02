@@ -6,14 +6,14 @@ This directory contains Node.js container variants for testing the automation fr
 
 ### 1. Release (`/node/release/`)
 
-- **Base Image**: `node:22-bookworm-slim` (Debian Bookworm)
+- **Base Image**: `node:26-bookworm-slim` (Debian Bookworm)
 - **Size**: ~160MB
 - **Features**: Full Debian environment with comprehensive tools
 - **Use Case**: Production environments requiring full compatibility
 
 ### 2. Alpine (`/node/alpine/`)
 
-- **Base Image**: `node:22-alpine`
+- **Base Image**: `node:26-alpine`
 - **Size**: ~70MB (significantly smaller)
 - **Features**: Minimal Alpine Linux environment
 - **Use Case**: Production environments optimizing for size
