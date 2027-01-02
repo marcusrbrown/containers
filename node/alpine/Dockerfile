@@ -25,6 +25,10 @@ RUN --mount=type=cache,target=/var/cache/apk,sharing=locked \
   curl \
   tini; \
   \
+  # The base image ships busybox 1.38.0-r9, which has CVE-2026-124747 (fixed in
+  # r12). Upgrade it here until the base image digest includes the fix.
+  apk add --no-cache --upgrade busybox busybox-binsh ssl_client; \
+  \
   # Clean up \
   rm -rf /tmp/* /var/tmp/*; \
   }
