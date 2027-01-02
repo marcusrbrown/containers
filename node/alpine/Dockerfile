@@ -33,6 +33,20 @@ RUN --mount=type=cache,target=/var/cache/apk,sharing=locked \
 # (undici, ip-address and tar advisories)
 RUN npm install -g npm@12.2.2
 
+# npm 12.2.2 vendors tar 7.5.22, which has CVE-2026-140242 (fixed in 7.5.24).
+# Replace that copy only while npm ships an older one. Stay on 7.x: npm 12 does
+# not work with tar 8.
+ARG NPM_TAR_VERSION=7.5.24
+RUN set -eu; \
+  npm_modules="$(npm root -g)/npm/node_modules"; \
+  if node -e "process.exit(require('$npm_modules/semver').lt(require('$npm_modules/tar/package.json').version, process.env.NPM_TAR_VERSION) ? 0 : 1)"; then \
+    npm pack "tar@$NPM_TAR_VERSION" --pack-destination /tmp --cache /tmp/npm-cache; \
+    rm -rf "$npm_modules/tar"; \
+    mkdir "$npm_modules/tar"; \
+    tar -xzf "/tmp/tar-$NPM_TAR_VERSION.tgz" -C "$npm_modules/tar" --strip-components=1; \
+    rm -rf "/tmp/tar-$NPM_TAR_VERSION.tgz" /tmp/npm-cache; \
+  fi
+
 # Add labels for multi-arch support and metadata
 LABEL org.opencontainers.image.title="Node.js Runtime (Alpine)" \
   org.opencontainers.image.description="Multi-architecture Node.js runtime container based on Alpine Linux" \
