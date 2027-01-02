@@ -218,7 +218,7 @@ Container images follow the [OCI Image Spec annotations](https://github.com/open
 - `org.opencontainers.image.vendor` — image vendor
 - `org.opencontainers.image.source` — source repository URL
 - `org.opencontainers.image.licenses` — SPDX license identifier
-- `org.opencontainers.image.base.name` — base image name (e.g. `node:24-alpine`)
+- `org.opencontainers.image.base.name` — base image name (e.g. `node:26-alpine`)
 - `org.opencontainers.image.base.digest` — base image digest (e.g. `sha256:abc...`)
 
 **Deprecated labels** (removed from all Dockerfiles):

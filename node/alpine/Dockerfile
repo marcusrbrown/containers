@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 
 # Multi-architecture build arguments
 ARG TARGETPLATFORM
@@ -8,7 +8,7 @@ ARG TARGETARCH
 ARG BUILDPLATFORM
 
 # Node.js application version
-ARG NODE_VERSION=22.17.0
+ARG NODE_VERSION=26.15.1
 ENV NODE_VERSION=$NODE_VERSION
 ENV NODE_ENV=production
 
@@ -40,8 +40,8 @@ LABEL org.opencontainers.image.title="Node.js Runtime (Alpine)" \
   org.opencontainers.image.vendor="Node.js Foundation" \
   org.opencontainers.image.source="https://github.com/marcusrbrown/containers" \
   org.opencontainers.image.licenses="MIT" \
-  org.opencontainers.image.base.name="node:24-alpine" \
-  org.opencontainers.image.base.digest="sha256:4f696fbf39f383c1e486030ba6b289a5d9af541642fc78ab197e584a113b9c03"
+  org.opencontainers.image.base.name="node:26-alpine" \
+  org.opencontainers.image.base.digest="sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33"
 
 # Base image already provides 'node' user at UID/GID 1000
 
