@@ -21,8 +21,9 @@ repos:
         language_version: system
         additional_dependencies: ['dockerfilelint@1.8.0']
         files: Dockerfile$
-        exclude: ^(templates/|node/)
-        args: ['--config', '.dockerfilelintrc']
+        exclude: ^templates/
+        # --config takes the directory holding .dockerfilelintrc, not the file.
+        args: ['--config', '.']
   - repo: https://github.com/adrienverge/yamllint.git
     rev: v1.38.0
     hooks:
