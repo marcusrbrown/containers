@@ -154,13 +154,13 @@ except subprocess.CalledProcessError as e:
 
 ## Dockerfile Style
 
-- **Lowercase instructions** preferred (`.dockerfilelintrc` warns on uppercase)
+- **Uppercase instructions** (`FROM`, `RUN`); dockerfilelint reports anything else
 - Pin base images with SHA256 digests when available
 - Combine `RUN` commands to minimize layers
 - Create non-root user: `RUN useradd --create-home --shell /bin/bash appuser && USER appuser`
 - Use `$TARGETPLATFORM` / `$TARGETARCH` for multi-arch builds
 - Clean package caches: `rm -rf /var/lib/apt/lists/*` or `apk add --no-cache`
-- `templates/` and `node/` directories excluded from dockerfilelint
+- `templates/` is excluded from dockerfilelint; its rules are set in `.dockerfilelintrc`
 - Use `# syntax=docker/dockerfile:1.x@sha256:...` for advanced features
 - Health checks: 30s intervals with curl-based probes
 - CI-injected labels — do NOT hardcode `created` or `revision` (set by `docker/metadata-action`)
